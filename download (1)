@@ -1,0 +1,94 @@
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+
+const projects = [
+  {
+    title: "Éco-Quartier Lumière",
+    category: "Éclairage Public Intelligent",
+    image: "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&q=80&w=1000",
+  },
+  {
+    title: "Musée des Beaux-Arts",
+    category: "Muséographie & Conservation",
+    image: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&q=80&w=1000",
+  },
+  {
+    title: "Campus Solaire Autonome",
+    category: "Infrastructures Solaires",
+    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1000",
+  },
+  {
+    title: "Clinique Circadienne",
+    category: "Santé & Rythme Biologique",
+    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1000",
+  }
+];
+
+export function Portfolio() {
+  return (
+    <section id="realisations" className="py-24 px-6 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="max-w-2xl"
+          >
+            <h2 className="text-3xl md:text-5xl font-serif text-lumina-green mb-6">Notre Portfolio</h2>
+            <p className="text-lumina-green/70 text-lg font-light">
+              Découvrez une sélection de nos réalisations les plus emblématiques, où l'ingénierie lumineuse rencontre l'excellence architecturale.
+            </p>
+          </motion.div>
+          
+          <motion.a 
+            href="#"
+            onClick={(e) => e.preventDefault()}
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-lumina-green/20 text-lumina-green hover:bg-lumina-bg transition-colors font-medium whitespace-nowrap"
+          >
+            Voir tous les projets
+          </motion.a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {projects.map((project, index) => (
+            <motion.div 
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="group cursor-pointer"
+            >
+              <div className="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                
+                {/* Hover overlay with icon */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 transform scale-50 group-hover:scale-100 transition-transform duration-500">
+                    <ArrowUpRight size={28} strokeWidth={1.5} />
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <p className="text-sm font-medium text-lumina-blue mb-2 uppercase tracking-wider">{project.category}</p>
+                <h3 className="text-2xl font-serif text-lumina-green group-hover:text-lumina-green-light transition-colors">{project.title}</h3>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

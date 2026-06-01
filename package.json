@@ -1,0 +1,22 @@
+import https from 'https';
+import fs from 'fs';
+
+const id = '1y9f-xSXhef7HMigoBMNcsVyXkQ-e-eA2';
+const url = `https://drive.google.com/uc?export=download&id=${id}`;
+
+https.get(url, (res) => {
+  if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+    https.get(res.headers.location, (res2) => {
+      const file = fs.createWriteStream('./public/Bande-annonce.m4a');
+      res2.pipe(file);
+      file.on('finish', () => {
+        file.close();
+        console.log('Download completed');
+      });
+    }).on('error', (err) => console.error(err));
+  } else {
+    console.log('Status code:', res.statusCode);
+  }
+}).on('error', (err) => {
+  console.error(err);
+});
