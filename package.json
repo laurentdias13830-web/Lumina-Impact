@@ -1,22 +1,23 @@
-import https from 'https';
-import fs from 'fs';
-
-const id = '1y9f-xSXhef7HMigoBMNcsVyXkQ-e-eA2';
-const url = `https://drive.google.com/uc?export=download&id=${id}`;
-
-https.get(url, (res) => {
-  if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-    https.get(res.headers.location, (res2) => {
-      const file = fs.createWriteStream('./public/Bande-annonce.m4a');
-      res2.pipe(file);
-      file.on('finish', () => {
-        file.close();
-        console.log('Download completed');
-      });
-    }).on('error', (err) => console.error(err));
-  } else {
-    console.log('Status code:', res.statusCode);
+{
+  "name": "lumina-impact",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "lucide-react": "^0.383.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^4.4.0"
   }
-}).on('error', (err) => {
-  console.error(err);
-});
+}
